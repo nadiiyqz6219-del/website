@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development Essentials - คอร์สเรียนพัฒนาเว็บไซต์</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        dark: {
+                            900: '#0b0f19',
+                            800: '#111827',
+                            700: '#1f2937',
+                            600: '#374151',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4f46e5;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-gray-100 font-sans min-h-screen flex flex-col">
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 w-full bg-dark-900/95 backdrop-blur-md border-b border-gray-800 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-gradient-to-tr from-brand-600 to-purple-600 p-2.5 rounded-xl shadow-lg shadow-brand-500/20">
+                        <i class="fa-solid fa-code text-xl text-white"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold tracking-tight text-white">WebDev<span class="text-brand-500">Pro</span></span>
+                        <p class="text-xs text-gray-400">หลักสูตรพัฒนาเว็บสมัยใหม่</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden md:flex space-x-1">
+                    <a href="#home" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800 transition">หน้าแรก</a>
+                    <a href="#curriculum" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800 transition">เนื้อหาบทเรียน</a>
+                    <a href="#playground" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800 transition">ทดลองเขียนโค้ด</a>
+                    <a href="#quiz" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800 transition">แบบทดสอบ</a>
+                    <a href="#resources" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800 transition">เครื่องมือแนะนำ</a>
+                    <a href="#author" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800 transition">ผู้จัดทำ</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none" aria-label="Toggle menu">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-800 border-b border-gray-700 px-4 pt-2 pb-4 space-y-1">
+            <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700 transition">หน้าแรก</a>
+            <a href="#curriculum" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700 transition">เนื้อหาบทเรียน</a>
+            <a href="#playground" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700 transition">ทดลองเขียนโค้ด</a>
+            <a href="#quiz" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700 transition">แบบทดสอบ</a>
+            <a href="#resources" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700 transition">เครื่องมือแนะนำ</a>
+            <a href="#author" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700 transition">ผู้จัดทำ</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
+        <!-- Background Blur Gradients -->
+        <div class="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="text-center lg:text-left space-y-6">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-brand-500/10 text-brand-500 border border-brand-500/25">
+                        <i class="fa-solid fa-graduation-cap mr-1.5"></i> คอร์สเรียนออนไลน์ฟรี 100%
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        ก้าวสู่การเป็น <br>
+                        <span class="gradient-text">Web Developer</span> มืออาชีพ
+                    </h1>
+                    <p class="text-gray-400 text-lg max-w-xl mx-auto lg:mx-0">
+                        เรียนรู้ทักษะการสร้างเว็บไซต์ตั้งแต่พื้นฐานจนถึงขั้นประยุกต์ ครอบคลุมทั้ง Frontend และ Backend ด้วยเครื่องมือที่ทันสมัยที่สุดในปัจจุบัน
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                        <a href="#curriculum" class="px-8 py-4 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-xl transition transform hover:-translate-y-0.5 shadow-lg shadow-brand-600/20 flex items-center gap-2">
+                            เริ่มเรียนรู้เลย <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#playground" class="px-8 py-4 bg-gray-800 hover:bg-gray-700 text-white font-medium rounded-xl transition flex items-center gap-2 border border-gray-700">
+                            <i class="fa-solid fa-code"></i> ทดลองเขียนโค้ด
+                        </a>
+                    </div>
+                    
+                    <!-- Tech Stack badges -->
+                    <div class="pt-6">
+                        <p class="text-xs text-gray-500 uppercase tracking-widest mb-3">เทคโนโลยีหลักในบทเรียน</p>
+                        <div class="flex flex-wrap justify-center lg:justify-start gap-3 text-2xl text-gray-400">
+                            <i class="fa-brands fa-html5 hover:text-orange-500 transition duration-300" title="HTML5"></i>
+                            <i class="fa-brands fa-css3-alt hover:text-blue-500 transition duration-300" title="CSS3"></i>
+                            <i class="fa-brands fa-js hover:text-yellow-400 transition duration-300" title="JavaScript"></i>
+                            <i class="fa-brands fa-react hover:text-cyan-400 transition duration-300" title="React"></i>
+                            <i class="fa-brands fa-node-js hover:text-green-500 transition duration-300" title="Node.js"></i>
+                            <i class="fa-brands fa-git-alt hover:text-orange-600 transition duration-300" title="Git"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Art (Decorative Frame) -->
+                <div class="relative max-w-md mx-auto lg:max-w-none w-full">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-500 to-purple-500 rounded-3xl blur opacity-30"></div>
+                    <div class="relative bg-dark-800 border border-gray-700 rounded-2xl p-6 shadow-2xl">
+                        <!-- Mac Bar Style -->
+                        <div class="flex items-center space-x-2 mb-4">
+                            <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                            <span class="w-3 h-3 bg-yellow-500 rounded-full"></span>
+                            <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+                            <span class="text-xs text-gray-500 ml-2">webdev_concept.js</span>
+                        </div>
+                        <!-- Mock Code Block -->
+                        <pre class="text-sm font-mono text-gray-300 overflow-x-auto"><span class="text-pink-500">const</span> developer = {
+    name: <span class="text-green-400">'คุณเองนั่นแหละ'</span>,
+    skills: [<span class="text-cyan-400">'HTML'</span>, <span class="text-cyan-400">'CSS'</span>, <span class="text-cyan-400">'JS'</span>],
+    isReadyToLearn: <span class="text-yellow-400">true</span>,
+    passion: <span class="text-red-400">Infinity</span>
+};
+
+<span class="text-indigo-400">function</span> <span class="text-blue-400">buildFuture</span>(developer) {
+    <span class="text-pink-500">if</span> (developer.isReadyToLearn) {
+        <span class="text-pink-500">return</span> <span class="text-green-400">`🚀 ยินดีต้อนรับสู่โลกแห่งการสร้างสรรค์!`</span>;
+    }
+}
+
+console.log(buildFuture(developer));</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Curriculum Section -->
+    <section id="curriculum" class="py-20 bg-dark-800 border-y border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-500 font-semibold tracking-wider uppercase text-sm">บทเรียนของเรา</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2 text-white">หลักสูตรการเรียนรู้ 4 มิติ</h2>
+                <p class="text-gray-400 mt-4">เราแบ่งเนื้อหาออกเป็น 4 ระดับสำคัญ เพื่อให้ผู้เรียนค่อยเป็นค่อยไปและเข้าใจหลักการได้อย่างถูกต้อง</p>
+            </div>
+
+            <!-- Curriculum Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 mb-10">
+                <button onclick="switchTab('phase1')" id="tab-phase1" class="tab-btn px-5 py-3 rounded-xl font-medium text-sm transition flex items-center gap-2 bg-brand-600 text-white">
+                    <span class="bg-white/20 text-white w-5 h-5 rounded-full inline-flex items-center justify-center text-xs">1</span>
+                    Frontend Basics
+                </button>
+                <button onclick="switchTab('phase2')" id="tab-phase2" class="tab-btn px-5 py-3 rounded-xl font-medium text-sm transition flex items-center gap-2 bg-gray-700 text-gray-300 hover:text-white hover:bg-gray-600">
+                    <span class="bg-white/10 text-gray-300 w-5 h-5 rounded-full inline-flex items-center justify-center text-xs">2</span>
+                    Modern UI Styles
+                </button>
+                <button onclick="switchTab('phase3')" id="tab-phase3" class="tab-btn px-5 py-3 rounded-xl font-medium text-sm transition flex items-center gap-2 bg-gray-700 text-gray-300 hover:text-white hover:bg-gray-600">
+                    <span class="bg-white/10 text-gray-300 w-5 h-5 rounded-full inline-flex items-center justify-center text-xs">3</span>
+                    Dynamic JavaScript
+                </button>
+                <button onclick="switchTab('phase4')" id="tab-phase4" class="tab-btn px-5 py-3 rounded-xl font-medium text-sm transition flex items-center gap-2 bg-gray-700 text-gray-300 hover:text-white hover:bg-gray-600">
+                    <span class="bg-white/10 text-gray-300 w-5 h-5 rounded-full inline-flex items-center justify-center text-xs">4</span>
+                    Backend & DevOps
+                </button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="curriculum-content">
+                <!-- Content gets rendered here dynamically by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Code Playground Section -->
+    <section id="playground" class="py-20 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-500 font-semibold tracking-wider uppercase text-sm">ลงมือทำจริง</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2 text-white">ทดลองเขียนโค้ดสด (Live Playground)</h2>
+                <p class="text-gray-400 mt-4">แก้โค้ด HTML/CSS ข้างล่างนี้แล้วดูผลลัพธ์ที่จะอัปเดตแบบเรียลไทม์ได้ทันที!</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Code Editor Container -->
+                <div class="flex flex-col h-[450px] bg-dark-800 border border-gray-700 rounded-2xl overflow-hidden shadow-xl">
+                    <div class="flex items-center justify-between px-4 py-3 bg-gray-900 border-b border-gray-700">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                            <span class="w-3 h-3 bg-yellow-500 rounded-full"></span>
+                            <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+                            <span class="text-xs text-gray-400 ml-2"><i class="fa-brands fa-html5 text-orange-500 mr-1"></i> index.html</span>
+                        </div>
+                        <button onclick="resetPlayground()" class="text-xs text-gray-400 hover:text-white bg-gray-800 hover:bg-gray-700 px-3 py-1.5 rounded-md transition flex items-center gap-1">
+                            <i class="fa-solid fa-rotate-left"></i> รีเซ็ต
+                        </button>
+                    </div>
+                    <!-- Text Area for Editing -->
+                    <textarea id="playground-code" class="flex-1 w-full bg-dark-800 text-gray-300 font-mono text-sm p-4 focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none" spellcheck="false"><!-- ตกแต่งหน้านี้ตามต้องการได้เลย! -->
+<div class="p-6 text-center bg-gradient-to-br from-indigo-900 to-purple-900 rounded-2xl text-white shadow-lg">
+    <h1 class="text-3xl font-bold mb-2">สวัสดีชาว WebDev! 👋</h1>
+    <p class="text-gray-200 mb-4">ยินดีต้อนรับสู่โลกแห่งการโค้ดดิ้ง</p>
+    <button class="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold px-6 py-2.5 rounded-full transition duration-300 shadow">
+        คลิกฉันสิ!
+    </button>
+</div>
+</textarea>
+                </div>
+
+                <!-- Preview Output Container -->
+                <div class="flex flex-col h-[450px] bg-white border border-gray-700 rounded-2xl overflow-hidden shadow-xl">
+                    <div class="flex items-center px-4 py-3 bg-gray-100 border-b border-gray-200 justify-between">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 bg-gray-400 rounded-full"></span>
+                            <span class="w-2.5 h-2.5 bg-gray-400 rounded-full"></span>
+                            <span class="text-xs text-gray-600 font-medium"><i class="fa-solid fa-eye text-gray-500 mr-1"></i> ส่วนแสดงผลลัพธ์ (Live Preview)</span>
+                        </div>
+                        <span class="text-[10px] uppercase bg-green-100 text-green-700 px-2 py-0.5 rounded font-bold">Active</span>
+                    </div>
+                    <!-- Hidden Iframe to render HTML Safely with Tailwind imported inside -->
+                    <iframe id="playground-preview" class="flex-1 w-full bg-white"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Quiz Section -->
+    <section id="quiz" class="py-20 bg-dark-800 border-y border-gray-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-brand-500 font-semibold tracking-wider uppercase text-sm">ทดสอบความพร้อม</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2 text-white">แบบทดสอบวัดระดับความรู้</h2>
+                <p class="text-gray-400 mt-4">ลองทำแบบทดสอบวัดระดับความเข้าใจพื้นฐานเกี่ยวกับการพัฒนาเว็บไซต์</p>
+            </div>
+
+            <!-- Quiz Main Box -->
+            <div id="quiz-container" class="bg-dark-900 border border-gray-700 rounded-2xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+                <!-- Inner glow / decorative gradient -->
+                <div class="absolute -top-12 -right-12 w-32 h-32 bg-brand-500/10 rounded-full blur-2xl"></div>
+
+                <div id="quiz-intro">
+                    <div class="text-center py-6 space-y-4">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-brand-500/20 rounded-full text-brand-500 mb-2">
+                            <i class="fa-solid fa-paste text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">แบบทดสอบสั้น 5 ข้อ</h3>
+                        <p class="text-gray-400 max-w-md mx-auto">
+                            คำถามเกี่ยวกับการพัฒนาเว็บบอร์ด ครอบคลุมทั้งแนวคิด HTML, CSS, JavaScript และความรู้ทั่วไป
+                        </p>
+                        <button onclick="startQuiz()" class="px-8 py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-xl transition shadow-lg shadow-brand-600/15">
+                            เริ่มทำแบบทดสอบ
+                        </button>
+                    </div>
+                </div>
+
+                <div id="quiz-active" class="hidden">
+                    <!-- Progress Bar -->
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center text-xs text-gray-400 mb-2">
+                            <span id="quiz-progress-text">ข้อที่ 1 จาก 5</span>
+                            <span id="quiz-timer" class="text-yellow-500"><i class="fa-regular fa-clock"></i> ใช้เวลาได้เต็มที่</span>
+                        </div>
+                        <div class="w-full bg-gray-800 h-2.5 rounded-full overflow-hidden">
+                            <div id="quiz-progress-bar" class="bg-brand-500 h-full transition-all duration-300" style="width: 20%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Question Text -->
+                    <h4 id="quiz-question" class="text-xl font-semibold text-white mb-6">คำถามจะปรากฏตรงนี้</h4>
+
+                    <!-- Options Grid -->
+                    <div id="quiz-options" class="grid grid-cols-1 gap-4 mb-8">
+                        <!-- Options generated dynamically -->
+                    </div>
+
+                    <!-- Navigation Action Button -->
+                    <div class="flex justify-end">
+                        <button id="quiz-next-btn" onclick="submitAnswer()" disabled class="px-6 py-3 bg-gray-800 text-gray-500 font-medium rounded-xl cursor-not-allowed transition">
+                            ถัดไป <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Results -->
+                <div id="quiz-results" class="hidden text-center py-6 space-y-6">
+                    <div class="inline-flex items-center justify-center w-24 h-24 bg-brand-500/10 text-brand-500 rounded-full relative">
+                        <i class="fa-solid fa-trophy text-4xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-white mb-2">ส่งกระดาษคำตอบเรียบร้อย!</h3>
+                        <p class="text-gray-400">ระดับคะแนนของคุณในด้าน Web Development</p>
+                    </div>
+                    <div class="text-5xl font-extrabold text-brand-500" id="quiz-score-display">
+                        4 / 5
+                    </div>
+                    <div class="bg-dark-800 rounded-xl p-4 max-w-md mx-auto text-sm text-gray-300" id="quiz-evaluation">
+                        ยอดเยี่ยมมาก! คุณมีความรู้ความเข้าใจเบื้องต้นที่ดี ควรรักษาความตั้งใจนี้ต่อไป
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button onclick="resetQuiz()" class="px-6 py-3 bg-gray-800 hover:bg-gray-700 text-white font-medium rounded-xl border border-gray-700 transition">
+                            ลองทำอีกครั้ง
+                        </button>
+                        <a href="#curriculum" class="px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-xl transition">
+                            เรียนรู้ต่อเพื่อเสริมความแม่นยำ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Essential Resources and Tools -->
+    <section id="resources" class="py-20 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-500 font-semibold tracking-wider uppercase text-sm">เครื่องมือคู่คิดของนักพัฒนา</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2 text-white">Developer Toolbox</h2>
+                <p class="text-gray-400 mt-4">รวมซอฟต์แวร์และเครื่องมือที่นักพัฒนาทั่วโลกเลือกใช้สำหรับการสร้างสรรค์ผลงาน</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Tool Card 1 -->
+                <div class="bg-dark-800 border border-gray-800 hover:border-gray-700 p-6 rounded-2xl transition hover:-translate-y-1">
+                    <div class="text-blue-500 text-3xl mb-4">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">VS Code</h3>
+                    <p class="text-sm text-gray-400">Editor ยอดฮิตพร้อม Extension เสริมมหาศาล เหมาะกับงานเขียนโค้ดแทบทุกรูปแบบ</p>
+                    <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-semibold text-brand-500 mt-4 hover:underline">
+                        เยี่ยมชม <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Tool Card 2 -->
+                <div class="bg-dark-800 border border-gray-800 hover:border-gray-700 p-6 rounded-2xl transition hover:-translate-y-1">
+                    <div class="text-orange-600 text-3xl mb-4">
+                        <i class="fa-brands fa-git-alt"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Git & GitHub</h3>
+                    <p class="text-sm text-gray-400">ระบบควบคุมเวอร์ชันโค้ดและการแชร์โครงการ สำหรับทำงานร่วมกับผู้อื่นได้ไม่ตกหล่น</p>
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-semibold text-brand-500 mt-4 hover:underline">
+                        เยี่ยมชม <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Tool Card 3 -->
+                <div class="bg-dark-800 border border-gray-800 hover:border-gray-700 p-6 rounded-2xl transition hover:-translate-y-1">
+                    <div class="text-cyan-500 text-3xl mb-4">
+                        <i class="fa-solid fa-file-code"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Tailwind CSS</h3>
+                    <p class="text-sm text-gray-400">เฟรมเวิร์ก CSS ยอดนิยมที่จัดสไตล์เว็บบน Utility-First ช่วยประหยัดเวลาอย่างยิ่ง</p>
+                    <a href="https://tailwindcss.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-semibold text-brand-500 mt-4 hover:underline">
+                        เยี่ยมชม <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Tool Card 4 -->
+                <div class="bg-dark-800 border border-gray-800 hover:border-gray-700 p-6 rounded-2xl transition hover:-translate-y-1">
+                    <div class="text-purple-500 text-3xl mb-4">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Vercel / Netlify</h3>
+                    <p class="text-sm text-gray-400">แพลตฟอร์มการโฮสต์ระดับพรีเมียม นำเว็บไซต์ที่เขียนขึ้นอินเทอร์เน็ตได้ง่ายๆ แค่กี่วินาที</p>
+                    <a href="https://vercel.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-semibold text-brand-500 mt-4 hover:underline">
+                        เยี่ยมชม <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Author Profile Section (หน้าสุดท้าย) -->
+    <section id="author" class="py-20 bg-dark-800 border-t border-gray-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="text-brand-500 font-semibold tracking-wider uppercase text-sm">ผู้จัดทำโครงการ</span>
+            <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-12 text-white">ข้อมูลผู้พัฒนาเว็บไซต์</h2>
+            
+            <!-- Beautiful Card Wrapper -->
+            <div class="relative max-w-sm mx-auto bg-dark-900 border border-gray-700 rounded-2xl p-8 shadow-2xl overflow-hidden group hover:border-brand-500/50 transition duration-300">
+                <!-- Decorative Blur Glow Backgrounds -->
+                <div class="absolute -top-12 -left-12 w-32 h-32 bg-brand-500/20 rounded-full blur-2xl"></div>
+                <div class="absolute -bottom-12 -right-12 w-32 h-32 bg-purple-500/20 rounded-full blur-2xl"></div>
+                
+                <div class="relative z-10 flex flex-col items-center">
+                    <!-- Profile Image Container -->
+                    <div class="relative w-44 h-44 mb-6 rounded-full p-1 bg-gradient-to-tr from-brand-600 to-purple-600 shadow-xl group-hover:scale-105 transition duration-300">
+                        <div class="w-full h-full rounded-full overflow-hidden bg-dark-800 flex items-center justify-center">
+                            <!-- Direct Image Embed from Google Drive with standard fallback placeholder -->
+                            <img src="https://lh3.googleusercontent.com/d/1GC-N0RcAjKBG5mdV3e6gBQKB4tVeFsg-" 
+                                 alt="นาดีย๊ะ หลำเหล็ม" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/400x400/111827/ffffff?text=Nadiyah';">
+                        </div>
+                    </div>
+                    
+                    <!-- Developer Details -->
+                    <h3 class="text-2xl font-bold text-white mb-2 tracking-wide group-hover:text-brand-500 transition duration-300">
+                        นาดีย๊ะ หลำเหล็ม
+                    </h3>
+                    <p class="text-purple-400 font-semibold text-lg mb-4">
+                        รหัส 010
+                    </p>
+                    
+                    <!-- Academic Badge -->
+                    <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-medium bg-brand-500/10 text-brand-500 border border-brand-500/25">
+                        <i class="fa-solid fa-graduation-cap mr-1.5"></i> นักศึกษาผู้พัฒนาเว็บไซต์
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-dark-800 border-t border-gray-800 pt-16 pb-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <!-- Branding column -->
+                <div class="space-y-4 md:col-span-2">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-gradient-to-tr from-brand-600 to-purple-600 p-2.5 rounded-xl shadow-lg">
+                            <i class="fa-solid fa-code text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white">WebDev<span class="text-brand-500">Pro</span></span>
+                    </div>
+                    <p class="text-sm text-gray-400 max-w-sm">
+                        สถาบันการพัฒนาทักษะวิชาการและการเขียนโค้ดพัฒนาแอปพลิเคชันรูปแบบทันสมัย มุ่งเน้นให้นักพัฒนาไทยได้พัฒนาตนเองตลอดเวลา
+                    </p>
+                </div>
+
+                <!-- Links column 1 -->
+                <div>
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">เมนูด่วน</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition">หน้าแรก</a></li>
+                        <li><a href="#curriculum" class="hover:text-white transition">หลักสูตรเนื้อหา</a></li>
+                        <li><a href="#playground" class="hover:text-white transition">ทดลองเขียนโค้ด</a></li>
+                        <li><a href="#quiz" class="hover:text-white transition">แบบทดสอบ</a></li>
+                        <li><a href="#author" class="hover:text-white transition">ผู้จัดทำ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links column 2 (Fake / Contact) -->
+                <div>
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">ติดต่อและคอมมูนิตี้</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition"><i class="fa-brands fa-discord mr-1.5"></i> Discord Community</a></li>
+                        <li><a href="#" class="hover:text-white transition"><i class="fa-brands fa-facebook mr-1.5"></i> Facebook Page</a></li>
+                        <li><a href="#" class="hover:text-white transition"><i class="fa-brands fa-youtube mr-1.5"></i> YouTube Channel</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright and Divider -->
+            <div class="border-t border-gray-700 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-gray-500">&copy; 2026 WebDevPro. สงวนลิขสิทธิ์ทั้งหมด. ออกแบบและพัฒนาเพื่อส่งเสริมการศึกษา</p>
+                <div class="flex space-x-4 text-gray-500 text-sm">
+                    <a href="#" class="hover:text-gray-400">ข้อกำหนดการใช้งาน</a>
+                    <span>•</span>
+                    <a href="#" class="hover:text-gray-400">นโยบายความเป็นส่วนตัว</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts for dynamic actions -->
+    <script>
+        // --- 1. Responsive Mobile Menu Toggle ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close menu when link is clicked
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // --- 2. Curriculum Tabs and Content Data ---
+        const curriculumData = {
+            phase1: [
+                {
+                    title: "HTML5 (สัจจะพื้นฐาน)",
+                    icon: "fa-solid fa-layer-group",
+                    desc: "เรียนรู้โครงสร้างพื้นฐานของหน้าเว็บ การใช้ Element, Tag, Attribute และการวางโครงร่างโครงร่างที่ถูกต้องตามหลัก SEO"
+                },
+                {
+                    title: "CSS3 (ความงามของเลย์เอาท์)",
+                    icon: "fa-solid fa-wand-magic-sparkles",
+                    desc: "จัดสีสัน ออกแบบความสวยงาม เข้าใจกลไกการเรียงตัวของ CSS Grid, Flexbox และการทำแอนิเมชันให้ดึงดูดใจ"
+                },
+                {
+                    title: "Semantic Web",
+                    icon: "fa-solid fa-universal-access",
+                    desc: "สร้างเว็บที่ครอบคลุมสำหรับทุกคน (Accessibility) เพื่อให้อุปกรณ์ตรวจวัดอย่าง Google อ่านเนื้อหาได้ง่ายและมีประสิทธิภาพ"
+                }
+            ],
+            phase2: [
+                {
+                    title: "Responsive Design",
+                    icon: "fa-solid fa-mobile-screen-button",
+                    desc: "ออกแบบหน้าเว็บเดียวที่แสดงผลได้อย่างสมบูรณ์แบบทั้งบนคอมพิวเตอร์ แท็บเล็ต และสมาร์ตโฟนด้วย Media Queries"
+                },
+                {
+                    title: "Tailwind CSS",
+                    icon: "fa-solid fa-palette",
+                    desc: "เจาะลึก Utility-first CSS framework ยุคใหม่ ปรับแต่งความงดงามได้อย่างรวดเร็วโดยแทบไม่ต้องเปลี่ยนหน้าต่างแก้ไขโค้ด"
+                },
+                {
+                    title: "UI/UX Foundations",
+                    icon: "fa-regular fa-lightbulb",
+                    desc: "เรียนรู้พื้นฐานของทฤษฎีสี ลำดับความสำคัญ และจิตวิทยาผู้ใช้งานเพื่อวางตรรกะการออกแบบที่ลื่นไหลที่สุด"
+                }
+            ],
+            phase3: [
+                {
+                    title: "JavaScript ES6+",
+                    icon: "fa-brands fa-square-js",
+                    desc: "ภาษาคอมพิวเตอร์ที่ทำให้หน้าเว็บบนเบราว์เซอร์เคลื่อนไหว จัดการเหตุการณ์ (DOM) และประมวลผลข้อมูลได้"
+                },
+                {
+                    title: "Fetch API & JSON",
+                    icon: "fa-solid fa-cloud-arrow-down",
+                    desc: "เชื่อมโยงกับแหล่งข้อมูลภายนอกและ Server เพื่อรับส่งข้อมูลแบบ Realtime นำเสนออย่างเป็นระบบแบบไดนามิก"
+                },
+                {
+                    title: "React.js Framework",
+                    icon: "fa-brands fa-react",
+                    desc: "นำ Component ยอดนิยมมาประยุกต์ใช้งาน แบ่งแยกชุดโค้ดให้เป็นสัดส่วน สร้างหน้าเว็บแบบ Single Page App ความเร็วสูง"
+                }
+            ],
+            phase4: [
+                {
+                    title: "Backend (Node.js & Express)",
+                    icon: "fa-solid fa-server",
+                    desc: "สร้าง API ปลายทาง เขียนเซิร์ฟเวอร์ของตนเอง ดำเนินสิทธิ์การตรวจสอบผู้ใช้งานเพื่อความปลอดภัยขั้นสูงสุด"
+                },
+                {
+                    title: "Database (SQL / MongoDB)",
+                    icon: "fa-solid fa-database",
+                    desc: "การเก็บรักษาข้อมูลสมาชิก บทความ หรือระบบร้านค้าออนไลน์ให้อยู่ในฐานข้อมูลที่มีความปลอดภัยและเสถียร"
+                },
+                {
+                    title: "Deployment & Git",
+                    icon: "fa-solid fa-cloud-arrow-up",
+                    desc: "การผลักดันโค้ดขึ้นสู่ระบบคลาวด์เพื่อเปิดให้คนทั่วโลกสามารถเข้าถึงโครงการของคุณอย่างเป็นทางการและเสถียร"
+                }
+            ]
+        };
+
+        function switchTab(phaseKey) {
+            // Update active state of buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-5 py-3 rounded-xl font-medium text-sm transition flex items-center gap-2 bg-gray-700 text-gray-300 hover:text-white hover:bg-gray-600";
+            });
+            const activeBtn = document.getElementById(`tab-${phaseKey}`);
+            if (activeBtn) {
+                activeBtn.className = "tab-btn px-5 py-3 rounded-xl font-medium text-sm transition flex items-center gap-2 bg-brand-600 text-white shadow-lg shadow-brand-600/15";
+            }
+
+            // Render matching items
+            const container = document.getElementById('curriculum-content');
+            container.innerHTML = '';
+
+            curriculumData[phaseKey].forEach(item => {
+                container.innerHTML += `
+                    <div class="bg-dark-900 border border-gray-700 hover:border-brand-500/50 p-6 rounded-2xl transition duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl mb-4 group-hover:bg-brand-500 group-hover:text-white transition duration-300">
+                                <i class="${item.icon}"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">${item.title}</h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">${item.desc}</p>
+                        </div>
+                        <div class="mt-6 flex items-center text-xs font-semibold text-brand-500 hover:text-brand-400 cursor-pointer">
+                            <span>เข้าเรียนหัวข้อนี้</span>
+                            <i class="fa-solid fa-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Initialize Tab Content with phase1
+        switchTab('phase1');
+
+        // --- 3. Live Playground Execution logic ---
+        const codeTextarea = document.getElementById('playground-code');
+        const previewIframe = document.getElementById('playground-preview');
+        const defaultCode = codeTextarea.value;
+
+        function updatePlayground() {
+            const htmlContent = codeTextarea.value;
+            const iframeDoc = previewIframe.contentDocument || previewIframe.contentWindow.document;
+
+            // Template structure injected with Tailwind so the user can test Tailwind classes!
+            const fullDocument = `
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <script src="https://cdn.tailwindcss.com"><\/script>
+                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+                    <style>
+                        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; background-color: #f3f4f6; }
+                    </style>
+                </head>
+                <body>
+                    ${htmlContent}
+                </body>
+                </html>
+            `;
+            iframeDoc.open();
+            iframeDoc.write(fullDocument);
+            iframeDoc.close();
+        }
+
+        function resetPlayground() {
+            codeTextarea.value = defaultCode;
+            updatePlayground();
+        }
+
+        // Set live listen
+        codeTextarea.addEventListener('input', updatePlayground);
+        // Initial build
+        window.addEventListener('load', updatePlayground);
+
+        // --- 4. Interactive Quiz Logic ---
+        const quizQuestions = [
+            {
+                question: "1. ภาษาหลักภาษาใดใช้สำหรับกำหนด 'โครงสร้างข้อมูล' ของหน้าเว็บทั้งหมด?",
+                options: ["CSS", "JavaScript", "HTML", "C++"],
+                correct: 2
+            },
+            {
+                question: "2. คำสั่ง css ในข้อใดใช้สำหรับจัดเลย์เอาท์แถวแนวตั้งและแนวนอน (Grid) ได้เต็มประสิทธิภาพสูงสุด?",
+                options: ["display: flex", "display: grid", "display: block", "float: left"],
+                correct: 1
+            },
+            {
+                question: "3. ตัวแปรใน JavaScript ES6 รูปแบบใดที่ไม่สามารถเปลี่ยนแปลงค่าหลังจากประกาศได้?",
+                options: ["let", "var", "const", "def"],
+                correct: 2
+            },
+            {
+                question: "4. วัตถุประสงค์ของการทำ 'Responsive Design' คือข้อใด?",
+                options: [
+                    "ทำให้เว็บไซต์เข้าสู่ตำแหน่งแรกบน Google Search",
+                    "ทำให้หน้าเว็บไซต์แสดงผลสัดส่วนเหมาะสมในทุกขนาดหน้าจอ",
+                    "การเขียนโค้ดหลังบ้านเพื่อเพิ่มความเร็วในการตอบสนอง",
+                    "การเข้ารหัสความปลอดภัยให้กับหน้าฟอร์มกรอกข้อมูล"
+                ],
+                correct: 1
+            },
+            {
+                question: "5. 'Vercel / Netlify' เป็นบริการที่เน้นทำหน้าที่อะไรในการพัฒนาเว็บบอร์?",
+                options: [
+                    "แก้ไขสไตล์ของรูปภาพบนคลาวด์",
+                    "สร้างฐานข้อมูล SQL",
+                    "ใช้เขียนโค้ดและแชทกับเพื่อนร่วมทีม",
+                    "ให้บริการโฮสต์และนำเว็บส่วนหน้าขึ้นสู่โลกออนไลน์อย่างมีประสิทธิภาพ"
+                ],
+                correct: 3
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let selectedOptionIndex = null;
+        let quizAnswers = []; // Save indexes user picked
+
+        function startQuiz() {
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+            currentQuestionIndex = 0;
+            quizAnswers = [];
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const currentQuestion = quizQuestions[currentQuestionIndex];
+            document.getElementById('quiz-question').innerText = currentQuestion.question;
+            
+            // Progress Update
+            document.getElementById('quiz-progress-text').innerText = `ข้อที่ ${currentQuestionIndex + 1} จาก ${quizQuestions.length}`;
+            const percent = ((currentQuestionIndex + 1) / quizQuestions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${percent}%`;
+
+            // Render Options
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            selectedOptionIndex = null;
+
+            // Reset navigation button
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.disabled = true;
+            nextBtn.className = "px-6 py-3 bg-gray-800 text-gray-500 font-medium rounded-xl cursor-not-allowed transition";
+            nextBtn.innerHTML = currentQuestionIndex === quizQuestions.length - 1 ? 'ส่งคำตอบ' : 'ถัดไป <i class="fa-solid fa-chevron-right ml-1"></i>';
+
+            currentQuestion.options.forEach((opt, idx) => {
+                optionsContainer.innerHTML += `
+                    <button onclick="selectOption(${idx})" id="opt-${idx}" class="quiz-opt-btn w-full text-left p-4 rounded-xl border border-gray-700 bg-dark-800 hover:border-gray-500 hover:bg-dark-700 transition duration-150 flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full border border-gray-500 flex items-center justify-center text-xs font-bold text-gray-400 mt-0.5" id="circle-${idx}">
+                            ${String.fromCharCode(65 + idx)}
+                        </span>
+                        <span class="text-gray-200 text-sm sm:text-base">${opt}</span>
+                    </button>
+                `;
+            });
+        }
+
+        function selectOption(idx) {
+            // Uncheck previous
+            document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+                btn.className = "quiz-opt-btn w-full text-left p-4 rounded-xl border border-gray-700 bg-dark-800 hover:border-gray-500 hover:bg-dark-700 transition duration-150 flex items-start gap-3";
+            });
+            document.querySelectorAll('.quiz-opt-btn span:first-child').forEach(circle => {
+                circle.className = "w-6 h-6 rounded-full border border-gray-500 flex items-center justify-center text-xs font-bold text-gray-400 mt-0.5";
+            });
+
+            // Check current
+            selectedOptionIndex = idx;
+            const targetBtn = document.getElementById(`opt-${idx}`);
+            targetBtn.className = "quiz-opt-btn w-full text-left p-4 rounded-xl border border-brand-500 bg-brand-500/10 transition duration-150 flex items-start gap-3";
+            const targetCircle = document.getElementById(`circle-${idx}`);
+            targetCircle.className = "w-6 h-6 rounded-full border border-brand-500 bg-brand-500 text-white flex items-center justify-center text-xs font-bold mt-0.5";
+
+            // Enable next button
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.disabled = false;
+            nextBtn.className = "px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-xl transition cursor-pointer";
+        }
+
+        function submitAnswer() {
+            if (selectedOptionIndex === null) return;
+            quizAnswers.push(selectedOptionIndex);
+
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+
+            // Calculate Score
+            let score = 0;
+            quizQuestions.forEach((q, idx) => {
+                if (quizAnswers[idx] === q.correct) {
+                    score++;
+                }
+            });
+
+            // Update DOM Results
+            document.getElementById('quiz-score-display').innerText = `${score} / ${quizQuestions.length}`;
+            
+            const evaluationText = document.getElementById('quiz-evaluation');
+            if (score === quizQuestions.length) {
+                evaluationText.innerHTML = "🎉 <b>สมบูรณ์แบบที่สุด!</b> คุณตอบคำถามถูกต้องครบทุกข้อ มีทักษะพื้นฐานความรู้พร้อมเข้าสู่วิชาชีพการพัฒนาเว็บไซต์อย่างเต็มร้อย!";
+            } else if (score >= 3) {
+                evaluationText.innerHTML = "👍 <b>ยอดเยี่ยมมาก!</b> คะแนนของคุณอยู่ในเกณฑ์ดีเยี่ยม เข้าใจคอนเซ็ปต์การพัฒนาเว็บในหลากมิติอย่างชัดเจน พร้อมขยับสู่เทคนิคระดับสูง!";
+            } else {
+                evaluationText.innerHTML = "💡 <b>กำลังเริ่มต้นได้ดี!</b> คะแนนของคุณเหมาะสำหรับผู้เพิ่งเริ่มเรียนรู้ อย่าท้อถอย! ลองกลับไปทบทวนเนื้อหาแต่ละส่วนและลงมือเรียนรู้อีกครั้ง";
+            }
+        }
+
+        function resetQuiz() {
+            startQuiz();
+        }
+    </script>
+</body>
+</html>
